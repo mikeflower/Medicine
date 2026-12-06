@@ -60,7 +60,9 @@ jobs:
           tag_name: apk-${{ github.run_number }}
           name: Le mie medicine per Android (versione 1.${{ github.run_number }})
           body: |
-            Per installarla: apri questa pagina dal telefono Android con Chrome, tocca **LeMieMedicine.apk** e poi **Installa**.
-            Le istruzioni complete sono nel file README del progetto.
+            Per installarla: dal telefono Android apri con Chrome questo link, che scarica sempre l'ultima versione:
+            https://github.com/mikeflower/Medicine/releases/latest/download/LeMieMedicine.apk
+            Poi tocca **Apri** e **Installa**. Le istruzioni complete sono nel file README del progetto.
+            (I file "Source code" qui sotto li aggiunge GitHub da solo: non servono per il telefono.)
           files: LeMieMedicine.apk
           make_latest: true

@@ -29,10 +29,10 @@ I dati restano **solo sul telefono**. Serve internet solo per cercare le medicin
 
 ## Installare l'app Android (consigliato)
 
-L'APK viene creato da solo da GitHub a ogni modifica del progetto. Si scarica sempre da qui:
-**https://github.com/mikeflower/Medicine/releases/latest**
+L'APK viene creato da solo da GitHub a ogni modifica del progetto. Questo link scarica sempre l'ultima versione:
+**https://github.com/mikeflower/Medicine/releases/latest/download/LeMieMedicine.apk**
 
-1. Sul telefono Android apri il link qui sopra con **Chrome** e tocca **LeMieMedicine.apk**.
+1. Sul telefono Android apri il link qui sopra con **Chrome**: il download parte subito.
 2. Quando il download è finito tocca **Apri**. Se il telefono lo chiede, tocca **Impostazioni** e attiva **"Consenti da questa fonte"** (installa app sconosciute), poi torna indietro.
 3. Tocca **Installa**. Se compare Play Protect, tocca **Installa comunque**: succede con tutte le app che non arrivano dal Play Store.
 4. Apri **Le mie medicine** e tocca **"Attiva gli avvisi"**. Accetta le notifiche (e gli allarmi, se richiesto).
