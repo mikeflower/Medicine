@@ -2,7 +2,7 @@
 
 Uso: python3 android-ci/patch_android.py <numero_build>
 - aggiunge i permessi per allarmi, notifiche, fotocamera e voce
-- imposta il numero di versione
+- imposta il numero di versione e la chiave di firma fissa
 - carica i file JavaScript di Capacitor nella pagina dell'app (www/index.html)
 """
 import re
@@ -31,11 +31,27 @@ if 'TTS_SERVICE' not in xml:
 xml = xml.replace('<application', '\n    '.join(extra) + '\n\n    <application', 1)
 man.write_text(xml, encoding='utf-8')
 
-# ---- versione
+# ---- versione e firma
 gradle = Path('android/app/build.gradle')
 g = gradle.read_text(encoding='utf-8')
-g = re.sub(r'versionCode\s+\d+', f'versionCode {build}', g)
-g = re.sub(r'versionName\s+"[^"]*"', f'versionName "1.{build}"', g)
+g = re.sub(r'versionCode(\s*=?\s*)\d+', lambda m: f'versionCode{m.group(1)}{build}', g)
+g = re.sub(r'versionName(\s*=?\s*)"[^"]*"', lambda m: f'versionName{m.group(1)}"1.{build}"', g)
+# sempre la stessa chiave (android-ci/debug.keystore): senza, ogni compilazione
+# avrebbe una firma diversa e Android rifiuterebbe gli aggiornamenti
+signing = '''android {
+    signingConfigs {
+        debug {
+            storeFile = file("${rootDir}/../android-ci/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+'''
+if 'android-ci/debug.keystore' not in g:
+    g, n = re.subn(r'^android\s*\{[ \t]*\r?\n', lambda m: signing, g, count=1, flags=re.M)
+    if not n:
+        sys.exit('build.gradle: blocco android { non trovato')
 gradle.write_text(g, encoding='utf-8')
 
 # ---- script di Capacitor nella pagina (solo nell'APK: la web app non li usa)

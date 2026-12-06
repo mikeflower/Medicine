@@ -41,6 +41,8 @@ L'APK viene creato da solo da GitHub a ogni modifica del progetto. Questo link s
 
 Per aggiornarla basta scaricare e installare di nuovo l'APK più recente: medicine e dati restano.
 
+> Le versioni 1.1 e 1.2 erano firmate in modo diverso dalle successive: se ne hai installata una, prima **disinstallala** (una volta sola), poi installa la nuova. Per non perdere i dati: nella vecchia versione ⚙️ → **"Salva copia"** (la copia va negli appunti), poi nella nuova ⚙️ → **"Ripristina"** → **"Incollo il testo"**.
+
 ## Usarla come web app (anche iPhone)
 
 Fotocamera, notifiche e installazione funzionano solo se l'app è pubblicata su un indirizzo **https**, per esempio con **GitHub Pages** (Settings → Pages → ramo `main`) oppure con **app.netlify.com/drop**.

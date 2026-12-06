@@ -507,9 +507,13 @@ const A = {
   },
   careDelay: (d) => { S.settings.care.delay = +d.arg; save(); renderSheet(true); careSync(true); },
   careNamesToggle: () => { const c = S.settings.care; c.names = !c.names; save(); renderSheet(true); careSync(true); },
-  exportData: () => {
+  exportData: async () => {
     const json = JSON.stringify(S);
-    if (NATIVE) { copyText(json); toast('✓ Copia messa negli appunti: incollala in una email o in una nota'); return; }
+    if (NATIVE) {   // nell'app Android non si possono scaricare file: la copia va negli appunti
+      try { await navigator.clipboard.writeText(json); toast('✓ Copia messa negli appunti: incollala in una nota o in una email per conservarla'); }
+      catch (e) { toast('Non riesco a copiare'); }
+      return;
+    }
     const blob = new Blob([json], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -518,19 +522,30 @@ const A = {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     toast('✓ Copia salvata nei Download');
   },
-  importData: () => {
+  importData: async () => {
+    const restore = async (text) => {
+      let d;
+      try { d = JSON.parse(String(text).trim()); if (!d || !Array.isArray(d.meds)) throw new Error('formato'); }
+      catch (e) { toast('Copia non valida'); return; }
+      if (!(await confirmBox('Sostituire i dati attuali con quelli della copia?', 'Sì, ripristina', 'No'))) return;
+      S = migrate(d); viewPerson = 'all';
+      save(); afterChange(); closeSheets();
+      toast('✓ Dati ripristinati');
+    };
+    // nell'app Android la copia di sicurezza è un testo negli appunti: si può incollare
+    if (NATIVE && (await confirmBox('Da dove prendo la copia di sicurezza?', '📋 Incollo il testo', '📂 Da un file'))) {
+      const text = await dialog(`<p>Incolla qui il testo della copia di sicurezza</p>
+        <textarea class="big" id="imp-txt" rows="5" autocomplete="off"></textarea>
+        <div class="row2 mt"><button class="btn" id="dlg-no">Annulla</button><button class="btn primary" id="dlg-yes">Ripristina</button></div>`, (close) => {
+        $('#dlg-no').onclick = () => close(null);
+        $('#dlg-yes').onclick = () => close($('#imp-txt').value);
+      });
+      if (text) await restore(text);
+      return;
+    }
     const inp = $('#file-json');
     inp.value = '';
-    inp.onchange = async () => {
-      try {
-        const d = JSON.parse(await inp.files[0].text());
-        if (!Array.isArray(d.meds)) throw new Error('formato');
-        if (!(await confirmBox('Sostituire i dati attuali con quelli della copia?', 'Sì, ripristina', 'No'))) return;
-        S = migrate(d); viewPerson = 'all';
-        save(); afterChange(); closeSheets();
-        toast('✓ Dati ripristinati');
-      } catch (e) { toast('File non valido'); }
-    };
+    inp.onchange = async () => { try { await restore(await inp.files[0].text()); } catch (e) { toast('File non valido'); } };
     inp.click();
   },
   resetAll: async () => {

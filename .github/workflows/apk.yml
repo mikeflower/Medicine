@@ -47,12 +47,15 @@ jobs:
 
       - name: Compila l'APK
         run: |
-          mkdir -p ~/.android
-          cp android-ci/debug.keystore ~/.android/debug.keystore
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../LeMieMedicine.apk
+          # controllo: l'APK deve essere firmato con la chiave del progetto
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$APKSIGNER" verify --print-certs ../LeMieMedicine.apk | tee ../firma.txt
+          ATTESA=$(keytool -list -v -keystore ../android-ci/debug.keystore -storepass android | grep -m1 'SHA256:' | sed 's/.*SHA256: //; s/://g' | tr 'A-F' 'a-f')
+          grep -qi "SHA-256 digest: $ATTESA" ../firma.txt || { echo "Firma sbagliata: attesa $ATTESA"; exit 1; }
 
       - name: Pubblica nella pagina Releases
         uses: softprops/action-gh-release@v2
