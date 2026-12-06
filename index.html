@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b57a4">
+  <meta name="description" content="Promemoria semplice per prendere le medicine all'orario giusto e non restare senza.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Medicine">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Le mie medicine</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="clock" aria-live="off">
+      <div id="clock-time" class="clock-time">--:--</div>
+      <div id="clock-date" class="clock-date"></div>
+    </div>
+    <button class="icon-btn" data-act="settings" aria-label="Impostazioni">⚙️</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Sezioni">
+    <button data-act="tab" data-arg="oggi" class="active"><span aria-hidden="true">🕒</span>Oggi</button>
+    <button data-act="tab" data-arg="farmaci"><span aria-hidden="true">💊</span>Medicine</button>
+    <button data-act="tab" data-arg="scorte"><span aria-hidden="true">📦</span>Scorte<i id="scorte-badge" class="nav-badge" hidden></i></button>
+  </nav>
+
+  <div id="sheet-root"></div>
+  <div id="alarm" role="alertdialog" aria-live="assertive" hidden></div>
+  <div id="dialog-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <input type="file" id="file-photo" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file-json" accept="application/json,.json" hidden>
+
+  <noscript><p class="card">Per usare l'app serve JavaScript attivo.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
