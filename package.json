@@ -1,0 +1,14 @@
+{
+  "name": "le-mie-medicine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Promemoria semplice per prendere le medicine all'orario giusto (web app e app Android)",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/local-notifications": "8.3.1"
+  }
+}

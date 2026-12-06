@@ -20,7 +20,7 @@
       <div id="clock-time" class="clock-time">--:--</div>
       <div id="clock-date" class="clock-date"></div>
     </div>
-    <button class="icon-btn" data-act="settings" aria-label="Impostazioni">⚙️</button>
+    <button class="icon-btn" id="btn-settings" data-act="settings" aria-label="Impostazioni">⚙️</button>
   </header>
 
   <main id="view" tabindex="-1"></main>
@@ -29,17 +29,25 @@
     <button data-act="tab" data-arg="oggi" class="active"><span aria-hidden="true">🕒</span>Oggi</button>
     <button data-act="tab" data-arg="farmaci"><span aria-hidden="true">💊</span>Medicine</button>
     <button data-act="tab" data-arg="scorte"><span aria-hidden="true">📦</span>Scorte<i id="scorte-badge" class="nav-badge" hidden></i></button>
+    <button data-act="tab" data-arg="diario"><span aria-hidden="true">📅</span>Diario</button>
   </nav>
 
   <div id="sheet-root"></div>
   <div id="alarm" role="alertdialog" aria-live="assertive" hidden></div>
   <div id="dialog-root"></div>
   <div id="toast" role="status" aria-live="polite"></div>
+  <div id="print-root"></div>
 
   <input type="file" id="file-photo" accept="image/*" capture="environment" hidden>
   <input type="file" id="file-json" accept="application/json,.json" hidden>
 
   <noscript><p class="card">Per usare l'app serve JavaScript attivo.</p></noscript>
-  <script src="app.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/aifa.js"></script>
+  <script src="js/foto.js"></script>
+  <script src="js/inserimento.js"></script>
+  <script src="js/allarmi.js"></script>
+  <script src="js/viste.js"></script>
+  <script src="js/azioni.js"></script>
 </body>
 </html>

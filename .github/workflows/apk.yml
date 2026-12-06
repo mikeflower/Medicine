@@ -1,0 +1,66 @@
+# Compila l'app Android (APK) a ogni modifica e la pubblica nella pagina "Releases".
+name: App Android
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepara i file dell'app
+        run: |
+          npm install --no-audit --no-fund
+          mkdir -p www/cap
+          cp -r index.html styles.css manifest.webmanifest sw.js js icons www/
+          cp node_modules/@capacitor/core/dist/capacitor.js www/cap/core.js
+          cp node_modules/@capacitor/local-notifications/dist/plugin.js www/cap/local-notifications.js
+          cp node_modules/@capacitor-community/text-to-speech/dist/plugin.js www/cap/text-to-speech.js
+
+      - name: Crea il progetto Android
+        run: |
+          npx cap add android
+          python3 android-ci/patch_android.py ${{ github.run_number }}
+          cp -r android-ci/res/. android/app/src/main/res/
+          npx cap sync android
+
+      - name: Compila l'APK
+        run: |
+          mkdir -p ~/.android
+          cp android-ci/debug.keystore ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../LeMieMedicine.apk
+
+      - name: Pubblica nella pagina Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Le mie medicine per Android (versione 1.${{ github.run_number }})
+          body: |
+            Per installarla: apri questa pagina dal telefono Android con Chrome, tocca **LeMieMedicine.apk** e poi **Installa**.
+            Le istruzioni complete sono nel file README del progetto.
+          files: LeMieMedicine.apk
+          make_latest: true

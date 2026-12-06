@@ -1,7 +1,8 @@
 /* Service worker: funzionamento senza internet + clic sulle notifiche */
-const CACHE = 'lemiemedicine-v1';
+const CACHE = 'lemiemedicine-v2';
 const ASSETS = [
-  './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './manifest.webmanifest',
+  './js/base.js', './js/aifa.js', './js/foto.js', './js/inserimento.js', './js/allarmi.js', './js/viste.js', './js/azioni.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
 ];
 

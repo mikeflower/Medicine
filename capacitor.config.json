@@ -1,0 +1,18 @@
+{
+  "appId": "it.lemiemedicine.app",
+  "appName": "Le mie medicine",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_pill",
+      "iconColor": "#0B57A4",
+      "sound": "allarme.wav"
+    }
+  }
+}
